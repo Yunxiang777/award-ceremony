@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>最終比賽得獎揭曉</title>
+<meta name="claude:search" content="比賽得獎名單揭曉頁，像抽獎開獎一樣依序公布第三名、第二名、第一名。主持人先填入得獎者，再按按鈕拉開紅色布幕，有鼓聲、聚光燈與彩帶。紅色劇場舞台與頒獎台的單頁畫面，適合投影。也可稱為頒獎頁、開獎頁、winner reveal。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap">
+<style>
+/* VOICE 頒獎典禮，熱鬧但俐落
+   IDEA 劇場舞台：三個拉上布幕的頒獎台，一幕一幕揭曉
+   PICTURE 布幕與頒獎台；台口的燈排成一道聲波，鼓聲時跟著跳動
+   COLOUR 酒紅牆面、朱紅布幕、奶油色台座、一盞黃光
+   TYPE Noto Serif TC 900 + Noto Sans TC；LAYOUT 標題、舞台、台口控制列，一個畫面放完 */
+:root{color-scheme:dark;--wall:#5c0f20;--deep:#3d0815;--red:#d93227;--fold:#a81d1c;--cream:#ffedd2;--shade:#eecb9d;--light:#ffd257;--ink:#3a0913;--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--wall);color:var(--cream);font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit}
+button{min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.page{position:relative;display:flex;flex-direction:column;height:100%;min-height:600px;overflow:hidden;background:repeating-linear-gradient(90deg,#0000 0 46px,#3d081538 46px 72px,#0000 72px 92px)}
+header{position:relative;z-index:3;text-align:center;padding:clamp(16px,3vh,34px) 16px 0}
+header p{margin:0;font-size:clamp(17px,2.2vw,26px);font-weight:500}
+h1{margin:4px 0 0;font:900 clamp(34px,5.4vw,68px)/1.15 var(--serif)}
+.stage{position:relative;flex:1;min-height:300px;display:grid;grid-template-columns:1fr 1.16fr 1fr;align-items:end;gap:clamp(6px,1.6vw,24px);width:min(1180px,100%);margin:0 auto;padding:clamp(14px,3vh,34px) clamp(12px,3vw,40px) 0}
+.spot{position:relative;display:flex;flex-direction:column;height:100%;justify-content:flex-end;transition:filter .5s}
+.stage.busy .spot:not(.live){filter:brightness(.5)}
+.beam{position:absolute;z-index:0;left:-14%;right:-14%;top:-60vh;bottom:0;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);background:linear-gradient(#ffd25700 20%,#ffd25766);opacity:.16;transition:opacity .5s;pointer-events:none}
+.live .beam,.open .beam{opacity:.75}
+.booth{position:relative;z-index:1;flex:0 1 58%;margin:0 5%;border:clamp(4px,.6vw,8px) solid var(--light);border-bottom:0;border-radius:14px 14px 0 0;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fffaf0,#ffe3b4)}
+.p1 .booth{flex-basis:60%}
+.who{position:absolute;inset:13% 7% 5%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;text-align:center;color:var(--ink)}
+.who b{font:900 40px/1.15 var(--serif);white-space:nowrap}
+.who b.v{writing-mode:vertical-rl}
+.who span{font-size:clamp(13px,1.5vw,19px);line-height:1.35;overflow-wrap:anywhere}
+.cur{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,var(--fold) 0,var(--red) 12%,#ee5140 17%,var(--red) 23%,var(--fold) 33.33%);transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.cur.l{left:0;transform-origin:0 0}.cur.r{right:0;transform-origin:100% 0}
+.open .cur{transform:scaleX(.1)}
+.live .cur{animation:shake .16s linear infinite alternate}
+@keyframes shake{from{transform:skewX(-.6deg)}to{transform:skewX(.6deg)}}
+.val{position:absolute;z-index:2;top:0;left:0;right:0;height:clamp(16px,3.2vh,30px);background:radial-gradient(circle at 50% 0,var(--fold) 66%,#0000 68%) 0 0/16.666% 100%}
+.roll{position:absolute;z-index:3;inset:0;display:grid;place-items:center;padding:2px;font:900 clamp(24px,5vw,68px)/1.1 var(--serif);color:#fff;text-align:center;overflow-wrap:anywhere;text-shadow:0 3px 0 #7c1010}
+.open .roll{display:none}
+.base{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(90deg,var(--cream) 91%,var(--shade) 91%);color:var(--ink);border-top:clamp(7px,1.2vh,12px) solid #fff6e6;font:900 clamp(21px,3.2vw,42px)/1 var(--serif);white-space:nowrap}
+.p1 .base{height:37%;font-size:clamp(25px,4vw,54px)}.p2 .base{height:26%}.p3 .base{height:17%}
+</style>
+<div class="page">
+<header><p>2026 精準口語表達訓練班第02期</p><h1>最終比賽得獎揭曉</h1></header>
+<main class="stage" id="stage">
+<section class="spot p2" data-p="2" aria-label="第二名"><div class="beam"></div><div class="booth"><div class="who" aria-hidden="true"><b></b><span></span></div><i class="cur l"></i><i class="cur r"></i><i class="val"></i><div class="roll" aria-hidden="true"></div></div><div class="base">第二名</div></section>
+<section class="spot p1" data-p="1" aria-label="第一名"><div class="beam"></div><div class="booth"><div class="who" aria-hidden="true"><b></b><span></span></div><i class="cur l"></i><i class="cur r"></i><i class="val"></i><div class="roll" aria-hidden="true"></div></div><div class="base">第一名</div></section>
+<section class="spot p3" data-p="3" aria-label="第三名"><div class="beam"></div><div class="booth"><div class="who" aria-hidden="true"><b></b><span></span></div><i class="cur l"></i><i class="cur r"></i><i class="val"></i><div class="roll" aria-hidden="true"></div></div><div class="base">第三名</div></section>
+</main>
+<style>
+.front{position:relative;z-index:3;background:var(--deep);border-top:10px solid #8a1a2b;padding:0 16px clamp(12px,2vh,22px);text-align:center}
+.wave{display:flex;align-items:center;justify-content:center;gap:clamp(3px,.5vw,7px);height:clamp(40px,7vh,64px);max-width:1100px;margin:0 auto}
+.wave i{flex:0 1 7px;height:100%;border-radius:4px;background:var(--light);transform:scaleY(.1)}
+.go{min-width:min(300px,100%);min-height:60px;padding:8px 34px;border:0;border-radius:12px;background:var(--light);color:var(--ink);font-size:24px;font-weight:700;box-shadow:0 5px 0 #b87a12}
+.go:hover{background:#ffe08a}.go:active{transform:translateY(4px);box-shadow:0 1px 0 #b87a12}
+.go:disabled{background:#8f5a3c;color:#ffedd2;box-shadow:none;transform:none;cursor:default}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px;margin-top:10px}
+.tools button{background:none;border:0;border-radius:8px;color:var(--cream);padding:6px 12px;font-size:15px}
+.tools button:hover{background:#ffffff1c}
+.tools button:disabled{opacity:.45;cursor:default}
+#say{margin:0 0 8px;min-height:24px;font-size:15px}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+dialog{width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);border:0;border-radius:16px;padding:clamp(18px,4vw,30px);background:var(--cream);color:var(--ink)}
+dialog::backdrop{background:#22040cd0}
+dialog h2{margin:0 0 4px;font:900 28px/1.2 var(--serif)}
+dialog p{margin:0 0 14px;font-size:15px}
+.row{display:grid;grid-template-columns:4em minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-bottom:10px;font-weight:700}
+dialog input:not([type=checkbox]),textarea{width:100%;min-height:46px;padding:8px 12px;border:2px solid #a8705a;border-radius:8px;background:#fff;color:var(--ink);font-size:16px;font-weight:400}
+textarea{display:block;margin-top:4px;min-height:84px;resize:vertical}
+dialog :focus-visible{outline-color:var(--red)}
+.mask .row input{-webkit-text-security:disc}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;width:fit-content}.chk input{width:20px;height:20px;accent-color:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.acts button{border-radius:10px;padding:8px 18px;border:2px solid #a8705a;background:none;color:var(--ink);font-weight:500}
+.acts .save{background:#b5231d;border-color:#b5231d;color:#fff;font-weight:700}
+@media(max-width:520px){.tools{gap:0}.tools button{padding:6px 8px;font-size:14px}.row{grid-template-columns:1fr 1fr}.row label{grid-column:1/-1}}
+</style>
+<footer class="front">
+<div class="wave" id="wave" aria-hidden="true"></div>
+<p id="say" aria-live="polite"></p>
+<button class="go" id="go">填寫得獎名單</button>
+<div class="tools"><button id="edit">得獎名單</button><button id="again">重新拉上布幕</button><button id="snd" aria-pressed="true">音效：開</button><button id="full">全螢幕</button></div>
+</footer>
+<canvas id="fx" aria-hidden="true"></canvas>
+</div>
+<dialog id="dlg" aria-labelledby="dh">
+<form id="form">
+<h2 id="dh">得獎名單</h2>
+<p>請在投影前填好。名單只存在這台裝置的瀏覽器。</p>
+<div class="row"><label for="n1">第一名</label><input id="n1" autocomplete="off" placeholder="姓名"><input id="t1" autocomplete="off" placeholder="單位或講題（選填）" aria-label="第一名的單位或講題"></div>
+<div class="row"><label for="n2">第二名</label><input id="n2" autocomplete="off" placeholder="姓名"><input id="t2" autocomplete="off" placeholder="單位或講題（選填）" aria-label="第二名的單位或講題"></div>
+<div class="row"><label for="n3">第三名</label><input id="n3" autocomplete="off" placeholder="姓名"><input id="t3" autocomplete="off" placeholder="單位或講題（選填）" aria-label="第三名的單位或講題"></div>
+<label class="chk"><input type="checkbox" id="show">顯示文字</label>
+<label for="pool"><strong>全體參賽者（選填）</strong><textarea id="pool" placeholder="一行一位，或用頓號分隔"></textarea></label>
+<p style="margin-top:6px">填了之後，揭曉前會像抽獎一樣滾動這些姓名；沒填則倒數 3、2、1。得獎者以上方填寫的為準。</p>
+<div class="acts"><button class="save">儲存名單</button><button type="button" id="demo">填入範例試播</button><button type="button" id="cancel">取消</button></div>
+</form>
+</dialog>
+<script>
+{
+// 想把名單直接寫進檔案，填在這裡即可：[姓名, 單位或講題]
+const PRESET={1:['',''],2:['',''],3:['',''],pool:'',demo:false};
+const $=i=>document.getElementById(i),KEY='reveal-2026-02',calm=matchMedia('(prefers-reduced-motion:reduce)');
+let data=PRESET,next=3,busy=false,sound=true,run=0;
+try{data=JSON.parse(localStorage.getItem(KEY))||PRESET}catch(e){}
+const spot=p=>document.querySelector('.p'+p),NAME={1:'第一名',2:'第二名',3:'第三名'};
+const ready=()=>[1,2,3].every(p=>data[p][0]);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+// 台口聲波
+const N=61,wave=$('wave');
+wave.innerHTML='<i></i>'.repeat(N);
+const rest=i=>{const x=(i-30)/30;return .1+.75*Math.abs(Math.sin(i*.9)*Math.cos(i*.31))*(1-x*x)};
+const bars=f=>[...wave.children].forEach((b,i)=>{b.style.transform='scaleY('+f(i)+')'});
+bars(rest);
+
+// 姓名自動縮放；窄欄的中文姓名改直排
+function fit(p){
+  const w=spot(p).querySelector('.who'),b=w.querySelector('b'),t=w.querySelector('span');
+  const W=w.clientWidth,H=w.clientHeight-(t.textContent?t.offsetHeight+10:0);
+  b.classList.toggle('v',W<H*.75&&W<170&&/^[㐀-鿿]{2,5}$/.test(b.textContent));
+  let s=p===1?112:92;
+  do{b.style.fontSize=s+'px';s-=2}while(s>12&&(b.offsetWidth>W||b.offsetHeight>H));
+  b.style.whiteSpace=b.offsetWidth>W?'normal':'';
+}
+function paint(){
+  $('go').textContent=busy?'即將揭曉':!ready()?'填寫得獎名單':next?'揭曉'+NAME[next]:'再灑一次彩帶';
+  $('go').disabled=busy;$('edit').disabled=busy;$('again').disabled=busy||next===3;
+  if(!busy)$('say').textContent=!ready()?'先填入三位得獎者，再依序揭曉':data.demo?'目前是範例名單，正式揭曉前請更換':next===0?'恭喜三位得獎者':next===3?'布幕後的名單已就緒':'';
+}
+function close(){
+  run++;busy=false;next=3;stopRoll();$('stage').classList.remove('busy');
+  for(const p of [1,2,3]){
+    const s=spot(p);s.classList.remove('open','live');s.querySelector('.roll').textContent='';
+    s.querySelector('.who').setAttribute('aria-hidden','true');
+    // 未揭曉前不把姓名放進畫面
+    s.querySelector('b').textContent='';s.querySelector('.who span').textContent='';
+  }
+  bars(rest);paint();
+}
+
+// 音效
+let ac,drum;
+function noise(){const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource();s.buffer=b;s.loop=true;return s}
+function startRoll(sec){
+  if(!sound)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    const s=noise(),f=ac.createBiquadFilter(),trem=ac.createGain(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain(),t=ac.currentTime;
+    f.type='lowpass';f.frequency.value=420;trem.gain.value=.5;l.type='triangle';l.frequency.value=19;lg.gain.value=.5;
+    g.gain.setValueAtTime(.12,t);g.gain.linearRampToValueAtTime(.95,t+sec);
+    l.connect(lg).connect(trem.gain);s.connect(f).connect(trem).connect(g).connect(ac.destination);s.start();l.start();drum=[s,l];
+  }catch(e){}
+}
+function stopRoll(){if(drum){drum.forEach(n=>{try{n.stop()}catch(e){}});drum=null}}
+function fanfare(p){
+  if(!sound||!ac)return;
+  const t=ac.currentTime,c=noise(),h=ac.createBiquadFilter(),cg=ac.createGain();
+  h.type='highpass';h.frequency.value=5000;cg.gain.setValueAtTime(.3,t);cg.gain.exponentialRampToValueAtTime(.001,t+1.6);
+  c.connect(h).connect(cg).connect(ac.destination);c.start(t);c.stop(t+1.7);
+  const notes=p===1?[[392,0,.16],[392,.17,.16],[392,.34,.16],[523,.51,1.6],[659,.51,1.6],[784,.51,1.6]]:[[392,0,.2],[523,.2,1.1],[659,.2,1.1]];
+  for(const [hz,at,len] of notes){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=hz;g.gain.setValueAtTime(0,t+at);g.gain.linearRampToValueAtTime(.2,t+at+.02);g.gain.exponentialRampToValueAtTime(.001,t+at+len);o.connect(g).connect(ac.destination);o.start(t+at);o.stop(t+at+len+.05)}
+}
+
+// 彩帶
+const cv=$('fx'),cx=cv.getContext('2d');let bits=[],raf=0;
+function burst(n,x,y){
+  if(calm.matches)return;
+  const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.4,v=5+Math.random()*13;bits.push({x:x*W,y:y*H,u:Math.cos(a)*v,v:Math.sin(a)*v,r:Math.random()*6,s:(Math.random()-.5)*.3,w:6+Math.random()*7,h:10+Math.random()*12,c:['#ffd257','#ffedd2','#ee5140','#ff9a8a','#fff'][i%5]})}
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+let last=0;
+function tick(now){
+  const k=Math.min((now-last)/16.7,3)||1;last=now;
+  const W=cv.clientWidth,H=cv.clientHeight;cx.clearRect(0,0,W,H);
+  bits=bits.filter(b=>b.y<H+30);
+  for(const b of bits){b.v+=.22*k;b.u*=.985**k;b.v*=.985**k;b.x+=b.u*k;b.y+=b.v*k;b.r+=b.s*k;cx.save();cx.translate(b.x,b.y);cx.rotate(b.r);cx.scale(1,Math.cos(b.r*2));cx.fillStyle=b.c;cx.fillRect(-b.w/2,-b.h/2,b.w,b.h);cx.restore()}
+  raf=bits.length?requestAnimationFrame(tick):0;
+}
+
+async function reveal(){
+  const p=next,s=spot(p),roll=s.querySelector('.roll'),me=++run,sec=p===1?4.8:3;
+  busy=true;$('stage').classList.add('busy');s.classList.add('live');paint();$('say').textContent=NAME[p]+'是……';
+  startRoll(sec);
+  const pool=data.pool.split(/[\n,，、;；]+/).map(x=>x.trim()).filter(Boolean),t0=performance.now();let i=Math.floor(Math.random()*99);
+  for(;;){
+    const t=(performance.now()-t0)/1000;if(t>=sec)break;
+    if(!calm.matches)bars(k=>.1+(.25+.65*t/sec)*Math.random()*(1-((k-30)/34)**2));
+    if(pool.length>2&&!calm.matches){roll.textContent=pool[i++%pool.length]}
+    else roll.textContent=Math.ceil(3-t/sec*3);
+    await wait(pool.length>2?70+170*(t/sec)**3:80);
+    if(me!==run)return;
+  }
+  stopRoll();fanfare(p);
+  s.querySelector('b').textContent=data[p][0];s.querySelector('.who span').textContent=data[p][1];
+  s.querySelector('.who').removeAttribute('aria-hidden');fit(p);
+  s.classList.remove('live');s.classList.add('open');bars(rest);
+  $('say').textContent=NAME[p]+'：'+data[p][0];
+  const x={1:.5,2:.2,3:.8}[p];burst(p===1?150:70,x,.5);
+  await wait(p===1?700:1100);if(me!==run)return;
+  if(p===1){burst(90,.12,.6);burst(90,.88,.6);await wait(900);if(me!==run)return}
+  $('stage').classList.remove('busy');busy=false;next=p-1;paint();
+  if(!data.demo)$('say').textContent=next?NAME[p]+'：'+data[p][0]:'恭喜三位得獎者';
+}
+
+// 名單視窗
+const dlg=$('dlg');
+function mask(){$('form').classList.toggle('mask',!$('show').checked)}
+function openDlg(){
+  for(const p of [1,2,3]){$('n'+p).value=data[p][0];$('t'+p).value=data[p][1]}
+  $('pool').value=data.pool;$('show').checked=!ready();mask();dlg.showModal();
+}
+function save(d){data=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}dlg.close();close()}
+$('show').onchange=mask;$('cancel').onclick=()=>dlg.close();
+$('form').onsubmit=e=>{
+  e.preventDefault();const d={pool:$('pool').value,demo:false};
+  for(const p of [1,2,3])d[p]=[$('n'+p).value.trim(),$('t'+p).value.trim()];
+  d.demo=!!data.demo&&[1,2,3].every(p=>d[p][0]===data[p][0]);save(d);
+};
+$('demo').onclick=()=>save({1:['王小明','範例講題'],2:['陳大文','範例講題'],3:['林美美','範例講題'],pool:'王小明、陳大文、林美美、張三、李四、黃阿華、吳小安、周小婷',demo:true});
+const act=()=>{if(busy)return;if(!ready())openDlg();else if(next)reveal();else{fanfare(1);burst(90,.15,.6);burst(90,.85,.6);burst(90,.5,.5)}};
+$('go').onclick=act;$('edit').onclick=openDlg;$('again').onclick=close;
+$('snd').onclick=()=>{sound=!sound;if(!sound)stopRoll();$('snd').textContent='音效：'+(sound?'開':'關');$('snd').setAttribute('aria-pressed',sound)};
+$('full').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){$('say').textContent='這個瀏覽器無法由頁面切換全螢幕，請按 F11'}};
+// 簡報筆：下一頁鍵或空白鍵
+addEventListener('keydown',e=>{if(dlg.open||e.repeat)return;if(e.key==='PageDown'||e.key==='ArrowRight'||(e.key===' '&&e.target===document.body)){e.preventDefault();act()}});
+const refit=()=>{for(const p of [1,2,3])if(spot(p).classList.contains('open'))fit(p)};
+const ro=new ResizeObserver(refit);ro.observe($('stage'));
+if(document.fonts)document.fonts.ready.then(refit);
+close();
+}
+</script>
+</body>
+</html>
